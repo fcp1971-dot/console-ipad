@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Console iPad mini (iOS 9)</title>
+  <style>
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: #0b1120;
+      color: #f8fafc;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+    .grid {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      height: 100%;
+      padding: 14px;
+    }
+    .col {
+      width: 50%;
+      height: 50%;
+      padding: 7px;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      -webkit-border-radius: 18px;
+      border-radius: 18px;
+      padding: 18px;
+      height: 100%;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+    .card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      font-weight: bold;
+    }
+    #clock {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    #seconds {
+      font-size: 22px;
+      color: #94a3b8;
+      margin-left: 6px;
+    }
+    #date {
+      font-size: 17px;
+      color: #cbd5e1;
+      margin-top: 8px;
+    }
+    #temp {
+      font-size: 46px;
+      font-weight: 700;
+      display: inline-block;
+      margin-right: 12px;
+    }
+    #weather-desc {
+      font-size: 18px;
+      color: #e2e8f0;
+      display: inline-block;
+    }
+    #weather-extra {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+    .btn-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    .btn {
+      width: 48.5%;
+      border: none;
+      -webkit-border-radius: 14px;
+      border-radius: 14px;
+      padding: 12px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      text-align: left;
+      text-decoration: none;
+      display: block;
+    }
+    .btn:active {
+      opacity: 0.75;
+    }
+    .btn-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+    .bg-blue { background-color: #2563eb; }
+    .bg-amber { background-color: #d97706; }
+    .bg-green { background-color: #16a34a; }
+    .bg-purple { background-color: #7c3aed; }
+    .bg-dark { background-color: #334155; }
+    #status {
+      font-size: 13px;
+      color: #38bdf8;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .muted-note {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <!-- Cadran 1 : Heure & Date -->
+    <div class="col">
+      <div class="card">
+        <div class="card-title">Heure locale</div>
+        <div>
+          <span id="clock">--:--</span><span id="seconds">--</span>
+          <div id="date">Chargement...</div>
+        </div>
+        <div class="muted-note">iPad mini 1 (iOS 9.3.5) • Mode console</div>
+      </div>
+    </div>
+
+    <!-- Cadran 2 : Routines Alexa -->
+    <div class="col">
+      <div class="card">
+        <div class="card-title">Routines Alexa &amp; Domotique</div>
+        <div>
+          <div class="btn-row">
+            <button type="button" class="btn bg-amber" onclick="triggerWebhook('Salon', 'REMPLACE_URL_1')">
+              Salon
+              <span class="btn-sub">Routine Alexa</span>
+            </button>
+            <button type="button" class="btn bg-blue" onclick="triggerWebhook('Mode Soir', 'REMPLACE_URL_2')">
+              Mode Soir
+              <span class="btn-sub">Routine Alexa</span>
+            </button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn bg-purple" onclick="triggerWebhook('Jardin', 'REMPLACE_URL_3')">
+              Extérieur
+              <span class="btn-sub">Routine Alexa</span>
+            </button>
+            <button type="button" class="btn bg-dark" onclick="triggerWebhook('Tout Couper', 'REMPLACE_URL_4')">
+              Tout couper
+              <span class="btn-sub">Routine Alexa</span>
+            </button>
+          </div>
+        </div>
+        <div id="status">Prêt</div>
+      </div>
+    </div>
+
+    <!-- Cadran 3 : Météo -->
+    <div class="col">
+      <div class="card">
+        <div class="card-title">Météo actuelle</div>
+        <div>
+          <span id="temp">--°</span>
+          <span id="weather-desc">Chargement...</span>
+          <div id="weather-extra">Marsilly / La Rochelle</div>
+        </div>
+        <div class="muted-note">Actualisation toutes les 15 min</div>
+      </div>
+    </div>
+
+    <!-- Cadran 4 : Audio (Sonos / Spotify / Alexa) -->
+    <div class="col">
+      <div class="card">
+        <div class="card-title">Audio • Sonos &amp; Spotify</div>
+        <div>
+          <div class="btn-row">
+            <button type="button" class="btn bg-green" onclick="triggerWebhook('Musique Alexa', 'REMPLACE_URL_MUSIQUE')">
+              Lancer Musique
+              <span class="btn-sub">Via routine Alexa</span>
+            </button>
+            <button type="button" class="btn bg-dark" onclick="triggerWebhook('Stop Audio', 'REMPLACE_URL_STOP')">
+              Stop Audio
+              <span class="btn-sub">Via routine Alexa</span>
+            </button>
+          </div>
+          <div class="btn-row">
+            <a class="btn bg-blue" href="sonos://">
+              App Sonos
+              <span class="btn-sub">Si installée sur l'iPad</span>
+            </a>
+            <a class="btn bg-green" href="spotify://">
+              App Spotify
+              <span class="btn-sub">Si installée sur l'iPad</span>
+            </a>
+          </div>
+        </div>
+        <div class="muted-note">Astuce : utilisez l'iPad en AirPlay / Bluetooth si besoin</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var days = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+    var months = [
+      "janvier", "fevrier", "mars", "avril", "mai", "juin",
+      "juillet", "aout", "septembre", "octobre", "novembre", "decembre"
+    ];
+    var weatherLabels = {
+      0: "Ciel degage",
+      1: "Peu nuageux",
+      2: "Partiellement nuageux",
+      3: "Couvert",
+      45: "Brouillard",
+      51: "Bruine legere",
+      61: "Pluie faible",
+      63: "Pluie moderee",
+      65: "Pluie forte",
+      80: "Averses",
+      95: "Orage"
+    };
+
+    function pad2(n) {
+      return n < 10 ? "0" + n : "" + n;
+    }
+
+    function updateClock() {
+      var now = new Date();
+      var hh = pad2(now.getHours());
+      var mm = pad2(now.getMinutes());
+      var ss = pad2(now.getSeconds());
+      document.getElementById("clock").innerHTML = hh + ":" + mm;
+      document.getElementById("seconds").innerHTML = ss;
+      document.getElementById("date").innerHTML =
+        days[now.getDay()] + " " + now.getDate() + " " + months[now.getMonth()];
+    }
+
+    function updateWeather() {
+      var xhr = new XMLHttpRequest();
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=46.23&longitude=-1.14&current=temperature_2m,weather_code,wind_speed_10m";
+      xhr.open("GET", url, true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              var cur = data.current || data.current_weather || {};
+              var tempVal = cur.temperature_2m !== undefined ? cur.temperature_2m : cur.temperature;
+              var codeVal = cur.weather_code !== undefined ? cur.weather_code : cur.weathercode;
+              var windVal = cur.wind_speed_10m !== undefined ? cur.wind_speed_10m : cur.windspeed;
+
+              if (tempVal !== undefined) {
+                document.getElementById("temp").innerHTML = Math.round(tempVal) + "&deg;";
+              }
+              document.getElementById("weather-desc").innerHTML =
+                weatherLabels[codeVal] || "Conditions variables";
+              if (windVal !== undefined) {
+                document.getElementById("weather-extra").innerHTML =
+                  "Vent : " + Math.round(windVal) + " km/h • Marsilly / La Rochelle";
+              }
+            } catch (e) {
+              document.getElementById("weather-desc").innerHTML = "Lecture meteo impossible";
+            }
+          } else {
+            document.getElementById("weather-desc").innerHTML = "Meteo indisponible (HTTPS)";
+          }
+        }
+      };
+      xhr.send(null);
+    }
+
+    function triggerWebhook(label, url) {
+      var statusEl = document.getElementById("status");
+      if (!url || url.indexOf("REMPLACE_URL") === 0) {
+        statusEl.innerHTML = "Configurez l'URL webhook pour : " + label;
+        return;
+      }
+      statusEl.innerHTML = "Envoi : " + label + "...";
+      try {
+        var img = new Image();
+        img.src = url + (url.indexOf("?") === -1 ? "?t=" : "&t=") + (new Date().getTime());
+        statusEl.innerHTML = "Commande envoyee : " + label;
+      } catch (e) {
+        statusEl.innerHTML = "Erreur sur : " + label;
+      }
+    }
+
+    updateClock();
+    updateWeather();
+    setInterval(updateClock, 1000);
+    setInterval(updateWeather, 900000);
+  </script>
+</body>
+</html>
